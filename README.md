@@ -1,101 +1,124 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Форма регистрации</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <div class="container">
-        <h1>Регистрация</h1>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dce7ff, #eee4ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #283451;
+}
 
-        <form id="registrationForm">
+.container {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
 
-            <div class="form-group">
-                <label for="firstName">Имя</label>
-                <input
-                    type="text"
-                    id="firstName"
-                    name="firstName"
-                    placeholder="Введите имя"
-                >
-                <span class="error-message"></span>
-            </div>
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-            <div class="form-group">
-                <label for="lastName">Фамилия</label>
-                <input
-                    type="text"
-                    id="lastName"
-                    name="lastName"
-                    placeholder="Введите фамилию"
-                >
-                <span class="error-message"></span>
-            </div>
+.form-group {
+    margin-bottom: 18px;
+}
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Введите email"
-                >
-                <span class="error-message"></span>
-            </div>
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
 
-            <div class="form-group">
-                <label for="phone">Телефон</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="+7XXXXXXXXXX"
-                >
-                <span class="error-message"></span>
-            </div>
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d5dbea;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
 
-            <div class="form-group">
-                <label for="password">Пароль</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Введите пароль"
-                >
-                <span class="error-message"></span>
-            </div>
+input:focus {
+    border-color: #7188e8;
+}
 
-            <div class="form-group">
-                <label for="confirmPassword">Подтверждение пароля</label>
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    name="confirmPassword"
-                    placeholder="Повторите пароль"
-                >
-                <span class="error-message"></span>
-            </div>
+.input--success {
+    border-color: #35a66b !important;
+}
 
-            <div class="checkbox-group">
-                <label>
-                    <input type="checkbox" id="terms" name="terms">
-                    <span>Согласен с условиями использования</span>
-                </label>
-                <span class="error-message"></span>
-            </div>
+.input--error {
+    border-color: #e05252 !important;
+}
 
-            <button type="submit" id="submitButton" disabled>
-                Зарегистрироваться
-            </button>
+.error-message {
+    display: none;
+    color: #e05252;
+    font-size: 13px;
+    margin-top: 5px;
+}
 
-        </form>
+.checkbox-group {
+    margin-bottom: 20px;
+}
 
-        <div id="resultCard" class="result-card"></div>
-    </div>
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
 
-</body>
-</html>
+.checkbox-group input {
+    width: 16px;
+    height: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #7188e8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #536bd0;
+}
+
+button:disabled {
+    background: #b8c0d5;
+    cursor: not-allowed;
+}
+
+.result-card {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #e8f8ee;
+    border: 1px solid #35a66b;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.result-card h2 {
+    margin-bottom: 10px;
+    color: #23834f;
+}
