@@ -1,0 +1,198 @@
+const form = document.getElementById("registrationForm");
+
+const firstName = document.getElementById("firstName");
+const lastName = document.getElementById("lastName");
+const email = document.getElementById("email");
+const phone = document.getElementById("phone");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+
+const terms = document.getElementById("terms");
+
+const submitButton = document.getElementById("submitButton");
+
+const resultCard = document.getElementById("resultCard");
+
+
+function isValidName(value) {
+    const name = value.trim();
+
+    return name !== "" &&
+           name.length >= 2 &&
+           /^[a-zа-яё]+$/i.test(name);
+}
+
+
+function isValidEmail(value) {
+    const email = value.trim();
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return email !== "" && pattern.test(email);
+}
+
+
+function isValidPhone(value) {
+    const phone = value.trim();
+    const pattern = /^\+7\d{10}$/;
+
+    return phone !== "" && pattern.test(phone);
+}
+
+
+function isValidPassword(value) {
+    return value.length >= 8 &&
+           /[a-zа-яё]/i.test(value) &&
+           /\d/.test(value);
+}
+
+
+function isMatch(value1, value2) {
+    return value1 === value2;
+}
+
+
+function showError(input, message) {
+    input.classList.add("input--error");
+    input.classList.remove("input--success");
+
+    const errorElement = input.nextElementSibling;
+    errorElement.textContent = message;
+    errorElement.style.display = "block";
+}
+
+
+function showSuccess(input) {
+    input.classList.remove("input--error");
+    input.classList.add("input--success");
+
+    const errorElement = input.nextElementSibling;
+    errorElement.textContent = "";
+    errorElement.style.display = "none";
+}
+
+
+function validateField(input) {
+    let valid = false;
+
+    if (input === firstName || input === lastName) {
+        valid = isValidName(input.value);
+    } else if (input === email) {
+        valid = isValidEmail(input.value);
+    } else if (input === phone) {
+        valid = isValidPhone(input.value);
+    } else if (input === password) {
+        valid = isValidPassword(input.value);
+    } else if (input === confirmPassword) {
+        valid = confirmPassword.value !== "" &&
+                isMatch(password.value, confirmPassword.value);
+    }
+
+    if (valid) {
+        showSuccess(input);
+    } else {
+        showError(input, "Проверьте правильность заполнения поля");
+    }
+
+    return valid;
+}
+
+
+const inputs = [firstName, lastName, email, phone, password, confirmPassword];
+
+inputs.forEach(function(input) {
+    input.addEventListener("focus", function() {
+        input.nextElementSibling.textContent = input.placeholder;
+        input.nextElementSibling.style.display = "block";
+    });
+
+    input.addEventListener("input", function() {
+        validateField(input);
+        checkFormValidity();
+    });
+
+    input.addEventListener("blur", function() {
+        validateField(input);
+    });
+});
+
+
+function checkFormValidity() {
+    const isFormValid =
+        isValidName(firstName.value) &&
+        isValidName(lastName.value) &&
+        isValidEmail(email.value) &&
+        isValidPhone(phone.value) &&
+        isValidPassword(password.value) &&
+        isMatch(password.value, confirmPassword.value) &&
+        terms.checked;
+
+    submitButton.disabled = !isFormValid;
+}
+
+
+terms.addEventListener("change", function() {
+    checkFormValidity();
+
+    const termsError = document.querySelector(".checkbox-group .error-message");
+
+    if (terms.checked) {
+        termsError.textContent = "";
+        termsError.style.display = "none";
+    }
+});
+
+
+checkFormValidity();
+
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const fields = [firstName, lastName, email, phone, password, confirmPassword];
+    let firstInvalid = null;
+
+    fields.forEach(function(input) {
+        if (!validateField(input) && firstInvalid === null) {
+            firstInvalid = input;
+        }
+    });
+
+    const termsError = document.querySelector(".checkbox-group .error-message");
+
+    if (!terms.checked) {
+        termsError.textContent = "Необходимо согласиться с условиями";
+        termsError.style.display = "block";
+
+        if (firstInvalid === null) {
+            firstInvalid = terms;
+        }
+    } else {
+        termsError.textContent = "";
+        termsError.style.display = "none";
+    }
+
+    if (firstInvalid !== null) {
+        firstInvalid.focus();
+        checkFormValidity();
+        return;
+    }
+
+    const user = {
+        firstName: firstName.value,
+        lastName: lastName.value,
+        email: email.value,
+        phone: phone.value
+    };
+
+    console.log(user);
+
+    resultCard.innerHTML = `
+        <h2>Регистрация успешна!</h2>
+        <p><strong>Имя:</strong> ${user.firstName}</p>
+        <p><strong>Фамилия:</strong> ${user.lastName}</p>
+        <p><strong>Email:</strong> ${user.email}</p>
+        <p><strong>Телефон:</strong> ${user.phone}</p>
+    `;
+
+    resultCard.style.display = "block";
+});
